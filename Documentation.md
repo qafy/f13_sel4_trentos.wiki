@@ -8,9 +8,14 @@ For testing purposes a TestApp component is also present.
 
 Overview of software based implementation:
 
+
+
 ![swbased](uploads/6a492feda87f8352e7d030e17005b57b/swbased.PNG)
 
 Overview of tpm based implementation: 
+
+
+
 ![hwbased](uploads/2920acf0859c13eb20da7c1effcce386/hwbased.PNG)
 ## Compilation
 
