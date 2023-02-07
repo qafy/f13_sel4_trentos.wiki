@@ -50,15 +50,15 @@ bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_
 
 This project is tailored to the RaspberryPi 3b+ platform. For more information and a detailed setup on the RPI3 see the TRENTOS Handbook V1.3 on page 256.
 
-Connect the UART Controller to the RPI according to the following picture and connect it with your developement machine. Connect the RPI and your developement machine via ethernet. Connect the TPM module according to the picture.
+Connect the UART Controller to the RPi according to the following picture and connect it with your developement machine. Connect the RPi and your developement machine via ethernet. Connect the TPM module according to the picture.
 
 ![connection](uploads/f9e0a2e0b15b3eae2eeee112fe315b39/connection.PNG)
 
-Configure the network interface for the wired connection between the RIP and your developement machine (e.g. with `ip addr add` or NetworkManager) to be assigned with the ip address `10.0.0.10`.
+Configure the network interface for the wired connection between the RPi and your developement machine (e.g. with `ip addr add` or NetworkManager) to be assigned with the ip address `10.0.0.10`.
 
 Format an sd card with a FAT filesystem and copy all files from the folder `./sdk/resources/rpi3_sd_card` onto the sd card. After compilation copy the image `../build-rpi3-Debug-demo_tpm/images/os_image.elf` onto the sd card. Ensure files are written to sd card.
 
-In the file `config.txt` add the line `enable_jtag_gpio=0`.
+In the file `config.txt` in the boot partition of the RPi add the line `enable_jtag_gpio=0`.
 
 Insert the sd card into the RPI.
 
