@@ -85,6 +85,14 @@ Launch the test server `./sdk/demos/ws2022_team_4_tpm/Project Assignments - Reso
 
 Power on the RPI.
 
+### Key loading and generation with `-DHW_TPM=ON`
+
+If no client key is found in TPM_Keystore, the program will try to import one from `system_config.h`. If `CLIENT_PRIVATE_KEY` in system_config.h is set to an invalid value it will generate a new key. In any case the new key will be saved to the keystore for future reboots. On each boot cycle the public client key will be printed to the debug console.
+
+The server public key is not stored in the TPM_Keystore. This would require a different `if_Keystore` implementation, since wolfTPM does not support storing only the public key without it's private counter-part with `wolfTPM2_NVStoreKey()`. In my opinion the use-case doesn't justify a different implementation since the public key is configured on the server and is by definition not a secret, so I decided against implementing one. For that reason, the server public key will always be imported from the `SERVER_PUBLIC_KEY` constant defined in `system_config.h`.
+
+The `CLIENT_PUBLIC_KEY` constant will not be used in TPM mode, since the client public key will be generated from it's private counterpart.
+
 ## Demo Video
 
 ![recording](uploads/55dda54cfc6858682082f5be2af04582/recordimng.mp4)
