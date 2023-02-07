@@ -50,6 +50,7 @@ Add flags with `-D{FLAG}={VALUE}` to toggle functionality.
 | Flag | Values | Default Value | Description |
 |------|--------|---------------|-------------|
 | HW_TPM | ON, OFF | OFF | Toggles hardware support for the SLB9670 TPM |
+| CLEAR_TPM | ON, OFF | OFF | Clears TPM on boot |
 | WOLF_DEBUG | ON, OFF | OFF | Toggles wolfTPM and wolfSSL debug info |
 | BENCHMARK | ON, OFF | OFF | Toggles rudimentary benchmark of encrypt, decrypt and keygen functionality |
 
@@ -92,6 +93,8 @@ If no client key is found in TPM_Keystore, the program will try to import one fr
 The server public key is not stored in the TPM_Keystore. This would require a different `if_Keystore` implementation, since wolfTPM does not support storing only the public key without it's private counter-part with `wolfTPM2_NVStoreKey()`. In my opinion the use-case doesn't justify a different implementation since the public key is configured on the server and is by definition not a secret, so I decided against implementing one. For that reason, the server public key will always be imported from the `SERVER_PUBLIC_KEY` constant defined in `system_config.h`.
 
 The `CLIENT_PUBLIC_KEY` constant will not be used in TPM mode, since the client public key will be generated from it's private counterpart.
+
+The TPM can be cleared on boot with the `-DCLEAR_TPM=ON` build flag. This will clear the entire TPM, not just the keystore. Use with care!
 
 ## Demo Video
 
