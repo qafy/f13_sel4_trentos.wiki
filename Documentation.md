@@ -58,7 +58,7 @@ Configure the network interface for the wired connection between the RIP and you
 
 Format an sd card with a FAT filesystem and copy all files from the folder `./sdk/resources/rpi3_sd_card` onto the sd card. After compilation copy the image `../build-rpi3-Debug-demo_tpm/images/os_image.elf` onto the sd card. Ensure files are written to sd card.
 
-In the file `config.txt` add the line `enable_gpio=0`.
+In the file `config.txt` add the line `enable_jtag_gpio=0`.
 
 Insert the sd card into the RPI.
 
