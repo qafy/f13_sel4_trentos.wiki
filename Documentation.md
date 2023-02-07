@@ -55,13 +55,6 @@ Add flags with `-D{FLAG}={VALUE}` to toggle functionality.
 
 Note: The filesystem functionality is not supported if HW_TPM=ON is used.
 
-
-Target in demo video was build with:
-
-```
-bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_team_4_tpm rpi3 build-rpi3-Debug-demo_tpm -DCMAKE_BUILD_TYPE=Debug -DHW_TPM=ON
-```
-
 ## Hardware Setup
 
 This project is tailored to the RaspberryPi 3b+ platform. For more information and a detailed setup on the RPI3 see the TRENTOS Handbook V1.3 on page 256.
@@ -93,26 +86,17 @@ Launch the test server `./sdk/demos/ws2022_team_4_tpm/Project Assignments - Reso
 Power on the RPI.
 
 ## Demo Video
+
 ![recording](uploads/55dda54cfc6858682082f5be2af04582/recordimng.mp4)
 
-In this demo `HW_TPM=ON` is used and a TPM is used which already has created a root key and has a client key stored. The server key is imported from the `system_config.h` file. 
+In this demo `HW_TPM=ON` is used and a TPM is used which already has created a root key and has a client key stored. The server key is imported from the `system_config.h` file.
 
+Target in demo was build with:
+
+```
+bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_team_4_tpm rpi3 build-rpi3-Debug-demo_tpm -DCMAKE_BUILD_TYPE=Debug -DHW_TPM=ON
+```
 
 ## Presentation Slides
-[Vortrag_TRENTOS.pdf](uploads/06e2c3867a5dbd8fe6435ce92eb198f2/Vortrag_TRENTOS.pdf)
 
-## Benchmark
-
-Comparison of `HW_TPM=ON` and `HW_TPM=OFF`. 
-- Encryption is measured 100 times 
-- Decryption is measured 10 times 
-- Key Generation is measured once
-
-All operations are repeated 5 times to achieve low deviation. 
-
-
-| | Encryption | Decryption | Key Generation |
-|------|--------|---------------|-------------|
-| Software | 25,1 ms | 2879 ms| 28466 ms |
-| TPM | 14,7 ms | 189 ms | 545 ms |
-
+[Vortrag_TRENTOS.pdf](uploads/1ad2292874c114dafadfe4a2e06a90fd/Vortrag_TRENTOS.pdf)
