@@ -99,4 +99,20 @@ In this demo `HW_TPM=ON` is used and a TPM is used which already has created a r
 
 
 ## Presentation Slides
-[Vortrag_TRENTOS.pdf](uploads/1ad2292874c114dafadfe4a2e06a90fd/Vortrag_TRENTOS.pdf)
+[Vortrag_TRENTOS.pdf](uploads/06e2c3867a5dbd8fe6435ce92eb198f2/Vortrag_TRENTOS.pdf)
+
+## Benchmark
+
+Comparison of `HW_TPM=ON` and `HW_TPM=OFF`. 
+- Encryption is measured 100 times 
+- Decryption is measured 10 times 
+- Key Generation is measured once
+
+All operations are repeated 5 times to achieve low deviation. 
+
+
+| | Encryption | Decryption | Key Generation |
+|------|--------|---------------|-------------|
+| Software | 25,1 ms | 2879 ms| 28466 ms |
+| TPM | 14,7 ms | 189 ms | 545 ms |
+
