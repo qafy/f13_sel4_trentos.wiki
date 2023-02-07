@@ -53,6 +53,9 @@ Add flags with `-D{FLAG}={VALUE}` to toggle functionality.
 | WOLF_DEBUG | ON, OFF | OFF | Toggles wolfTPM and wolfSSL debug info |
 | BENCHMARK | ON, OFF | OFF | Toggles rudimentary benchmark of encrypt, decrypt and keygen functionality |
 
+Note: The filesystem functionality is not supported if HW_TPM=ON is used.
+
+
 Target in demo video was build with:
 
 ```
@@ -88,3 +91,12 @@ Hereby, acts as a placeholder for the specific device representing the USB-to-UA
 Launch the test server `./sdk/demos/ws2022_team_4_tpm/Project Assignments - Resources-20221220/srv.py` (Note: If the test server is not able to listen on the wired connection, you may have to power on the RPI first before starting the test server)
 
 Power on the RPI.
+
+## Demo Video
+![recording](uploads/55dda54cfc6858682082f5be2af04582/recordimng.mp4)
+
+In this demo `HW_TPM=ON` is used and a TPM is used which already has created a root key and has a client key stored. The server key is imported from the `system_config.h` file. 
+
+
+## Presentation Slides
+[Vortrag_TRENTOS.pdf](uploads/1ad2292874c114dafadfe4a2e06a90fd/Vortrag_TRENTOS.pdf)
