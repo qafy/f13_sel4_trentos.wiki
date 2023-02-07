@@ -96,6 +96,20 @@ The `CLIENT_PUBLIC_KEY` constant will not be used in TPM mode, since the client 
 
 The TPM can be cleared on boot with the `-DCLEAR_TPM=ON` build flag. This will clear the entire TPM, not just the keystore. Use with care!
 
+## Implementation Details
+
+### Custom Interfaces
+
+The TPM component provides two custom interfaces:
+  - if_Crypto
+  - if_Keystore
+
+For convenience two wrapper libraries are provided:
+  - TPM_Crypto
+  - TPM_Keystore
+
+The interface and libraries are declared in `components/RPi_SPI_TPM/interfaces`. See the library header files for implementation details.
+
 ## Demo Video
 
 ![recording](uploads/55dda54cfc6858682082f5be2af04582/recordimng.mp4)
