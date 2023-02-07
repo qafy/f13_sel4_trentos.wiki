@@ -8,15 +8,12 @@ For testing purposes a TestApp component is also present.
 
 Overview of software based implementation:
 
-
-
 ![swbased](uploads/6a492feda87f8352e7d030e17005b57b/swbased.PNG)
 
-Overview of tpm based implementation: 
-
-
+Overview of tpm based implementation:
 
 ![hwbased](uploads/2920acf0859c13eb20da7c1effcce386/hwbased.PNG)
+
 ## Compilation
 
 The project folder has to be placed into the TRENTOS SDK at
@@ -41,10 +38,26 @@ Adjust the default value of key sizes in OS_Keystore:
 ### Build the project with the following command:
 
 ```
-bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_team_4_tpm rpi3 build-rpi3-Debug-demo_tpm -DCMAKE_BUILD_TYPE=Debug -DHW_TPM=ON`
+bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_team_4_tpm rpi3 build-rpi3-Debug-demo_tpm -DCMAKE_BUILD_TYPE=Debug -DHW_TPM=ON
 ```
 
 `-DHW_TPM=ON` adds hardware support for the TPM. To run the component without it use `-DHW_TPM=OFF`.
+
+### Compilation Flags
+
+Add flags with `-D{FLAG}={VALUE}` to toggle functionality.
+
+| Flag | Values | Default Value | Description |
+|------|--------|---------------|-------------|
+| HW_TPM | ON, OFF | OFF | Toggles hardware support for the SLB9670 TPM |
+| WOLF_DEBUG | ON, OFF | OFF | Toggles wolfTPM and wolfSSL debug info |
+| BENCHMARK | ON, OFF | OFF | Toggles rudimentary benchmark of encrypt, decrypt and keygen functionality |
+
+Target in demo video was build with:
+
+```
+bash sdk/scripts/open_trentos_build_env.sh sdk/build-system.sh sdk/demos/ws2022_team_4_tpm rpi3 build-rpi3-Debug-demo_tpm -DCMAKE_BUILD_TYPE=Debug -DHW_TPM=ON
+```
 
 ## Hardware Setup
 
@@ -70,7 +83,7 @@ Launch the UART interface with the following command:
 sudo picocom -b 115200 /dev/<ttyUSBX>
 ```
 
-Hereby, <ttyUSBX> acts as a placeholder for the specific device representing the USB-to-UART adapter, e.g. ttyUSB0.
+Hereby, acts as a placeholder for the specific device representing the USB-to-UART adapter, e.g. ttyUSB0.
 
 Launch the test server `./sdk/demos/ws2022_team_4_tpm/Project Assignments - Resources-20221220/srv.py` (Note: If the test server is not able to listen on the wired connection, you may have to power on the RPI first before starting the test server)
 
